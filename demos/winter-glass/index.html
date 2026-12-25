@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Winter Glass — Living Papers</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0b0e'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%237cc4fa'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="../../shared/studio-chrome.css" />
+  <style>
+    .wg-equation-pill {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(10, 13, 20, 0.72);
+      border: 1px solid rgba(243, 241, 235, 0.14);
+      backdrop-filter: blur(10px);
+      font-family: var(--lp-mono);
+      font-size: 0.71rem;
+      color: #b7c8de;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .wg-sublabel {
+      color: var(--lp-accent);
+      margin-right: 6px;
+    }
+    .lp-dock {
+      flex-wrap: nowrap;
+      gap: 4px;
+      padding: 5px 8px;
+    }
+    .lp-dock .lp-btn {
+      font-size: 0.77rem;
+      padding: 6px 11px;
+      white-space: nowrap;
+    }
+    #btn-pace { min-width: 104px; }
+    #btn-inspect { min-width: 108px; }
+    @media (max-width: 680px) {
+      .lp-dock { flex-wrap: wrap; }
+      .wg-equation-pill { display: none; }
+      .lp-hint {
+        font-size: 0.72rem;
+        max-width: calc(100vw - 28px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./lib/three.module.min.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="stage" class="lp-stage"></canvas>
+
+  <div class="lp-hud-top">
+    <a class="lp-pill" href="../../">← Gallery</a>
+    <div class="lp-pill lp-paper-badge">
+      <strong>Winter Glass</strong>
+      <span>KIM &amp; LIN 2003 · GRAVNER &amp; GRIFFEATH 2008</span>
+    </div>
+  </div>
+
+  <div class="wg-equation-pill" id="pass-readout" hidden>
+    <span class="wg-sublabel" id="pass-name">POLYCRYSTALLINE GRAINS</span>
+    <span id="pass-formula">eₖ(θ₀) = (cos(θ₀ + kπ/3), sin(θ₀ + kπ/3))</span>
+  </div>
+
+  <div class="lp-hint" id="hint">Drag bell jar to breathe warmth &amp; clear frost · Drag outside to orbit · Scroll to zoom</div>
+
+  <div class="lp-dock" role="toolbar" aria-label="Winter Glass controls">
+    <button type="button" class="lp-btn active" data-tool="breath" title="Breathe warm moist air onto the glass bell jar">Breathe</button>
+    <button type="button" class="lp-btn" data-tool="scratch" title="Scratch glass to seed new frost veins">Scratch</button>
+    <button type="button" class="lp-btn" data-tool="orbit" title="Drag anywhere to manually orbit camera">Orbit</button>
+    <span class="lp-divider" aria-hidden="true"></span>
+    <button type="button" class="lp-btn active" id="btn-autoorbit" title="Toggle gentle 360° camera rotation">Auto-Orbit</button>
+    <button type="button" class="lp-btn" id="btn-pace" title="Change frost growth speed">Pace: Natural</button>
+    <button type="button" class="lp-btn" id="btn-inspect" title="Cycle X-Ray physical passes">Inspect</button>
+    <button type="button" class="lp-btn" id="btn-reset" title="Clear glass and re-nucleate fresh frost">Refreeze</button>
+  </div>
+
+  <script type="module" src="./sketch.js"></script>
+</body>
+</html>

@@ -1,5 +1,16 @@
 {
   "siteTitle": "Living Papers",
   "tagline": "Creative visual demos inspired by classic pre-AI & modern research papers.",
-  "demos": []
+  "demos": [
+    {
+      "slug": "winter-glass",
+      "title": "Winter Glass",
+      "year": "2003 / 2008",
+      "paperAuthor": "Kim & Lin · Gravner & Griffeath",
+      "pillar": "patterns",
+      "models": ["Gemini 4", "Nano Banana 3"],
+      "preview": "preview.jpg",
+      "summary": "Real-time dendritic frost crystal growth on a 3D glass bell-jar terrarium. Drag to breathe warm air and clear the ice, or scratch the glass to seed new crystal veins."
+    }
+  ]
 }
