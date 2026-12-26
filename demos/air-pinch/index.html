@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Air Pinch Input — Living Papers</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23080c13'/%3E%3Ccircle cx='13' cy='17' r='5.5' fill='none' stroke='%234fd1d9' stroke-width='2'/%3E%3Ccircle cx='19' cy='15' r='4' fill='%23efb35b'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../shared/studio-chrome.css" />
+  <link rel="stylesheet" href="./workbench.css" />
+</head>
+<body>
+  <video id="webcam" class="pw-hidden-video" playsinline muted></video>
+  <canvas id="stage" class="lp-stage" aria-label="Interactive pinch gesture test stage"></canvas>
+
+  <header class="lp-hud-top">
+    <div class="pw-top-left">
+      <a class="lp-pill" href="../../">← Gallery</a>
+      <div class="lp-pill pw-status-pill" id="status-pill" role="status" aria-live="polite">
+        <span class="pw-status-dot" id="status-dot" data-state="idle"></span>
+        <span id="status-text">Camera idle · Pointer sim ready</span>
+      </div>
+    </div>
+
+    <div class="lp-pill lp-paper-badge">
+      <strong>Air Pinch Input</strong>
+      <span>WILSON · UIST 2006</span>
+    </div>
+  </header>
+
+  <!-- Corner Optical Sensor PIP Monitor -->
+  <section class="pw-pip-card" id="pip-card" aria-label="Webcam sensor monitor">
+    <div class="pw-pip-header">
+      <span class="pw-pip-title" id="pip-title">Sensor view (mirrored)</span>
+      <span class="pw-pip-fps" id="pip-fps">60 fps</span>
+    </div>
+    <canvas id="pip-canvas" class="pw-pip-canvas" width="480" height="300"></canvas>
+  </section>
+
+  <!-- Collapsible Tuning & Signal Telemetry Inspector -->
+  <aside class="pw-drawer" id="tuning-drawer" aria-label="Pinch signal telemetry and tuning" hidden>
+    <div class="pw-drawer-head">
+      <div>
+        <h2 class="pw-drawer-title">Signal &amp; Hysteresis</h2>
+        <p class="pw-drawer-sub">Thumb–forefinger ratio <code>d / L_palm</code></p>
+      </div>
+      <button type="button" class="pw-close-btn" id="btn-close-drawer" aria-label="Close tuning panel">✕</button>
+    </div>
+
+    <!-- Live Dual-Hand Hysteresis Bars -->
+    <div class="pw-meters">
+      <div class="pw-meter-row">
+        <div class="pw-meter-label">
+          <span>Hand 1</span>
+          <code id="h0-readout">idle</code>
+        </div>
+        <div class="pw-meter-track">
+          <div class="pw-meter-zone" id="h0-zone"></div>
+          <div class="pw-meter-fill" id="h0-fill"></div>
+          <div class="pw-meter-tick pw-tick-close" id="h0-tick-close" title="Pinch close threshold"></div>
+          <div class="pw-meter-tick pw-tick-open" id="h0-tick-open" title="Pinch release threshold"></div>
+        </div>
+      </div>
+
+      <div class="pw-meter-row">
+        <div class="pw-meter-label">
+          <span>Hand 2</span>
+          <code id="h1-readout">idle</code>
+        </div>
+        <div class="pw-meter-track">
+          <div class="pw-meter-zone" id="h1-zone"></div>
+          <div class="pw-meter-fill" id="h1-fill"></div>
+          <div class="pw-meter-tick pw-tick-close" id="h1-tick-close"></div>
+          <div class="pw-meter-tick pw-tick-open" id="h1-tick-open"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compact Live Coordinates & Bimanual Readout -->
+    <dl class="pw-telemetry-grid">
+      <div>
+        <dt>Cursor (x, y, z)</dt>
+        <dd id="tel-cursor">—</dd>
+      </div>
+      <div>
+        <dt>TAFFI loop θ</dt>
+        <dd id="tel-loop">—</dd>
+      </div>
+      <div>
+        <dt>Bimanual zoom</dt>
+        <dd id="tel-bimanual">1.00× · 0°</dd>
+      </div>
+      <div>
+        <dt>Last event</dt>
+        <dd id="tel-event">waiting</dd>
+      </div>
+    </dl>
+
+    <!-- Parameter Sliders -->
+    <div class="pw-controls-list">
+      <label class="pw-slider-field">
+        <span class="pw-slider-head">
+          <span>Close threshold</span>
+          <output id="out-close" for="inp-close">0.27</output>
+        </span>
+        <input type="range" id="inp-close" min="0.16" max="0.40" step="0.01" value="0.27" />
+      </label>
+
+      <label class="pw-slider-field">
+        <span class="pw-slider-head">
+          <span>Release threshold</span>
+          <output id="out-open" for="inp-open">0.39</output>
+        </span>
+        <input type="range" id="inp-open" min="0.24" max="0.55" step="0.01" value="0.39" />
+      </label>
+
+      <label class="pw-slider-field">
+        <span class="pw-slider-head">
+          <span>Comfort margin</span>
+          <output id="out-margin" for="inp-margin">14%</output>
+        </span>
+        <input type="range" id="inp-margin" min="0.00" max="0.28" step="0.01" value="0.14" />
+      </label>
+
+      <label class="pw-slider-field">
+        <span class="pw-slider-head">
+          <span>Steady hover (1€ cutoff)</span>
+          <output id="out-cutoff" for="inp-cutoff">1.45 Hz</output>
+        </span>
+        <input type="range" id="inp-cutoff" min="0.40" max="3.80" step="0.05" value="1.45" />
+      </label>
+
+      <label class="pw-slider-field">
+        <span class="pw-slider-head">
+          <span>Fast sweep response (β)</span>
+          <output id="out-beta" for="inp-beta">0.050</output>
+        </span>
+        <input type="range" id="inp-beta" min="0.000" max="0.150" step="0.005" value="0.050" />
+      </label>
+    </div>
+  </aside>
+
+  <div class="lp-hint" id="hint">Start camera to pinch in air · Or drag with mouse (hold Shift to simulate 2-hand pinch-zoom)</div>
+
+  <div class="lp-dock" role="toolbar" aria-label="Pinch input controls">
+    <button type="button" class="lp-btn pw-btn-primary" id="btn-camera">Start camera</button>
+    <button type="button" class="lp-btn" id="btn-view" title="Cycle sensor display: PIP, Backdrop, or Hidden">View: PIP</button>
+    <button type="button" class="lp-btn" id="btn-mode" title="Cycle spatial mapping: Comfort box, 1:1 Camera, or Relative clutch">Map: Comfort</button>
+    <span class="lp-divider" aria-hidden="true"></span>
+    <button type="button" class="lp-btn" id="btn-record" title="Record up to 15s of live webcam hand landmarks" disabled>Record clip</button>
+    <button type="button" class="lp-btn" id="btn-replay" title="Loop recorded or built-in 2-hand gesture clip hands-free">Replay demo</button>
+    <span class="lp-divider" aria-hidden="true"></span>
+    <button type="button" class="lp-btn" id="btn-tune" aria-expanded="false" aria-controls="tuning-drawer">Tune</button>
+    <button type="button" class="lp-btn" id="btn-reset">Reset</button>
+  </div>
+
+  <script type="module" src="./sketch.js"></script>
+</body>
+</html>

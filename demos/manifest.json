@@ -11,6 +11,26 @@
       "models": ["Gemini 4", "Nano Banana 3"],
       "preview": "preview.jpg",
       "summary": "Real-time dendritic frost crystal growth on a 3D glass bell-jar terrarium. Drag to breathe warm air and clear the ice, or scratch the glass to seed new crystal veins."
+    },
+    {
+      "slug": "air-stage",
+      "title": "Air Pinch Stage",
+      "year": "2006",
+      "paperAuthor": "Andrew D. Wilson",
+      "pillar": "hci",
+      "models": ["Gemini 4", "Nano Banana 3"],
+      "preview": "preview.jpg",
+      "summary": "Mid-air webcam pinch-to-zoom across three tactile Three.js worlds: a backlit photo Light Table, a sunlit Floating Island with a pinchable sun, and a Blown Glass ribbon sculptor."
+    },
+    {
+      "slug": "air-pinch",
+      "title": "Air Pinch Input Workbench",
+      "year": "2006",
+      "paperAuthor": "Andrew D. Wilson",
+      "pillar": "hci",
+      "models": ["Gemini 4"],
+      "preview": "preview.jpg",
+      "summary": "Real-time webcam pinch detector and signal bench inspired by TAFFI (UIST '06), exposing the thumb–forefinger loop ellipse, 1€ smoothing, and hysteresis thresholds."
     }
   ]
 }

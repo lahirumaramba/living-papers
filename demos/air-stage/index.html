@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Air Stage — Living Papers</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171411'/%3E%3Crect x='7' y='8' width='18' height='15' rx='2' fill='%23faf6ef'/%3E%3Ccircle cx='16' cy='15' r='4' fill='%23f5bd6e'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../shared/studio-chrome.css" />
+  <link rel="stylesheet" href="./stage.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <video id="webcam" class="as-hidden-media" playsinline muted></video>
+  <input id="photo-input" class="as-hidden-media" type="file" accept="image/*" multiple />
+
+  <canvas id="stage" class="lp-stage" aria-label="Interactive 3D Photo Light Table"></canvas>
+
+  <!-- Friendly drag-and-drop photo invitation -->
+  <div class="as-drop-veil" id="drop-veil" hidden>
+    <div class="as-drop-card">
+      <strong>Drop photos onto the table</strong>
+      <span>Any images you drop appear as tactile prints you can pinch and arrange</span>
+    </div>
+  </div>
+
+  <header class="lp-hud-top">
+    <div class="as-top-left">
+      <a class="lp-pill" href="../../">← Gallery</a>
+      <div class="lp-pill as-status-pill" id="status-pill" role="status" aria-live="polite" hidden>
+        <span class="as-status-dot" id="status-dot" data-state="idle"></span>
+        <span id="status-text">Camera on</span>
+      </div>
+    </div>
+
+    <div class="as-top-right">
+      <div class="lp-pill as-scene-switcher" role="tablist" aria-label="Scenes">
+        <button type="button" class="as-scene-tab active" role="tab" aria-selected="true" data-scene="light-table">
+          Light Table
+        </button>
+        <button type="button" class="as-scene-tab" role="tab" aria-selected="false" data-scene="floating-island">
+          Floating Island
+        </button>
+        <button type="button" class="as-scene-tab" role="tab" aria-selected="false" data-scene="blown-glass">
+          Blown Glass
+        </button>
+      </div>
+
+      <div class="lp-pill lp-paper-badge">
+        <strong id="scene-badge-title">Light Table</strong>
+        <span>WILSON · 2006</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Quiet, clean mirror glimpse when camera is active (or full CV view when Inspect is toggled) -->
+  <section class="as-pip-card" id="pip-card" aria-label="Camera mirror preview" hidden>
+    <div class="as-pip-header" id="pip-header" hidden>
+      <span id="pip-title">TAFFI loop</span>
+      <span class="as-pip-fps" id="pip-fps">60 fps</span>
+    </div>
+    <canvas id="pip-canvas" class="as-pip-canvas" width="400" height="250"></canvas>
+  </section>
+
+  <!-- Under-the-hood CV readout (strictly hidden unless Inspect is toggled) -->
+  <div class="as-inspect-pill" id="inspect-pill" hidden>
+    <span class="as-inspect-tag">TAFFI</span>
+    <span id="inspect-readout">d/L —</span>
+  </div>
+
+  <div class="lp-hint" id="hint">
+    Pinch with one hand to pick up a photo · Pinch with two hands to enlarge
+  </div>
+
+  <div class="lp-dock" role="toolbar" aria-label="Air Stage controls">
+    <button type="button" class="lp-btn as-btn-camera" id="btn-camera">Use camera</button>
+    <button type="button" class="lp-btn" id="btn-finish" title="Switch blown-glass finish">Amber Glass</button>
+    <button type="button" class="lp-btn" id="btn-undo" title="Remove last sculpted ribbon">Undo</button>
+    <button type="button" class="lp-btn" id="btn-time" title="Sweep time of day between Afternoon, Sunset, and Moonlight" hidden>Afternoon</button>
+    <button type="button" class="lp-btn" id="btn-photo" hidden>Add photos</button>
+    <button type="button" class="lp-btn" id="btn-backdrop" title="Blend a soft mirror reflection behind the scene">Mirror</button>
+    <button type="button" class="lp-btn" id="btn-reset" title="Clear or restore scene">Clear</button>
+    <span class="lp-divider" aria-hidden="true"></span>
+    <button type="button" class="lp-btn" id="btn-replay" title="Watch a gentle hands-free gesture demo">Demo</button>
+    <button type="button" class="lp-btn" id="btn-inspect" title="Peek at the computer-vision pinch loop under the hood">Inspect</button>
+  </div>
+
+  <script type="module" src="./sketch.js"></script>
+</body>
+</html>

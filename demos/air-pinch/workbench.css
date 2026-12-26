@@ -1,0 +1,438 @@
+/* Optical Bench Styling for Air Pinch Input Workbench */
+:root {
+  --pw-bg: #080c13;
+  --pw-panel: rgba(13, 18, 28, 0.84);
+  --pw-border: rgba(243, 241, 235, 0.14);
+  --pw-hand-a: #4fd1d9;
+  --pw-hand-b: #a58cf5;
+  --pw-clutch: #efb35b;
+  --pw-ok: #45d49c;
+  --pw-rec: #f26868;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--pw-bg);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pw-hidden-video {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Interactive feedback & WCAG 3:1 focus rings (Modern Web Guidance: natural-interactions) */
+:where(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--pw-clutch);
+  outline-offset: 3px;
+}
+
+:where(button) {
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(button) {
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease,
+      box-shadow 140ms ease,
+      scale 130ms ease-out;
+  }
+  button:active:not(:disabled) {
+    scale: 0.97;
+  }
+}
+
+.lp-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.pw-btn-primary {
+  background: rgba(79, 209, 217, 0.14);
+  border-color: rgba(79, 209, 217, 0.42);
+  color: #b7f3f7;
+}
+
+.pw-btn-primary:hover:not(:disabled) {
+  background: rgba(79, 209, 217, 0.24);
+}
+
+.pw-btn-primary.is-live {
+  background: rgba(69, 212, 156, 0.16);
+  border-color: rgba(69, 212, 156, 0.48);
+  color: #b9f6dc;
+}
+
+.lp-btn.is-recording {
+  background: rgba(242, 104, 104, 0.2);
+  border-color: rgba(242, 104, 104, 0.55);
+  color: #ffc5c5;
+}
+
+.lp-hud-top {
+  flex-wrap: nowrap;
+}
+
+.pw-top-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.pw-status-pill {
+  font-size: 0.78rem;
+  color: #d6d3cb;
+  gap: 8px;
+  min-width: 0;
+  max-width: min(420px, 46vw);
+}
+
+#status-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lp-paper-badge {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.pw-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #7c8494;
+  flex: 0 0 auto;
+}
+
+.pw-status-dot[data-state="loading"] {
+  background: var(--pw-clutch);
+}
+
+.pw-status-dot[data-state="streaming"] {
+  background: var(--pw-ok);
+  box-shadow: 0 0 8px rgba(69, 212, 156, 0.65);
+}
+
+.pw-status-dot[data-state="replay"] {
+  background: var(--pw-hand-b);
+  box-shadow: 0 0 8px rgba(165, 140, 245, 0.65);
+}
+
+.pw-status-dot[data-state="denied"],
+.pw-status-dot[data-state="error"] {
+  background: var(--pw-rec);
+}
+
+/* Corner Optical Sensor PIP Monitor */
+.pw-pip-card {
+  position: fixed;
+  top: 64px;
+  right: 16px;
+  width: 244px;
+  border-radius: 14px;
+  background: var(--pw-panel);
+  border: 1px solid var(--pw-border);
+  backdrop-filter: blur(14px);
+  overflow: hidden;
+  z-index: 9;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
+}
+
+.pw-pip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-bottom: 1px solid rgba(243, 241, 235, 0.08);
+  font-size: 0.72rem;
+  color: var(--lp-muted);
+}
+
+.pw-pip-fps {
+  font-family: var(--lp-mono);
+  font-size: 0.69rem;
+  color: var(--pw-hand-a);
+}
+
+.pw-pip-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  background: #06090f;
+}
+
+/* Collapsible Tuning & Signal Telemetry Drawer */
+.pw-drawer {
+  position: fixed;
+  left: 16px;
+  bottom: 76px;
+  width: min(336px, calc(100vw - 32px));
+  max-height: calc(100vh - 152px);
+  overflow-y: auto;
+  padding: 14px 15px;
+  border-radius: 16px;
+  background: var(--pw-panel);
+  border: 1px solid var(--pw-border);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.44);
+  z-index: 11;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pw-drawer:not([hidden]) {
+    animation: pw-drawer-in 180ms ease-out both;
+    transform-origin: bottom left;
+  }
+}
+
+@keyframes pw-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+.pw-drawer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.pw-drawer-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--lp-ink);
+}
+
+.pw-drawer-sub {
+  margin: 2px 0 0;
+  font-size: 0.74rem;
+  color: var(--lp-muted);
+}
+
+.pw-drawer-sub code {
+  font-family: var(--lp-mono);
+  color: var(--pw-clutch);
+}
+
+.pw-close-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--lp-muted);
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+}
+
+.pw-close-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--lp-ink);
+}
+
+/* Hysteresis Signal Meters */
+.pw-meters {
+  display: grid;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.pw-meter-row {
+  display: grid;
+  gap: 4px;
+}
+
+.pw-meter-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.74rem;
+  color: #d2cfc6;
+}
+
+.pw-meter-label code {
+  font-family: var(--lp-mono);
+  font-size: 0.7rem;
+  color: var(--lp-muted);
+}
+
+.pw-meter-track {
+  position: relative;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+.pw-meter-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(239, 179, 91, 0.16);
+}
+
+.pw-meter-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  background: var(--pw-hand-a);
+  border-radius: 999px;
+  transition: background-color 100ms ease;
+}
+
+.pw-meter-fill.is-pinched {
+  background: var(--pw-clutch);
+}
+
+.pw-meter-tick {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  width: 2px;
+}
+
+.pw-tick-close {
+  background: var(--pw-clutch);
+}
+
+.pw-tick-open {
+  background: rgba(243, 241, 235, 0.55);
+}
+
+/* Telemetry Readout Grid */
+.pw-telemetry-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: rgba(5, 8, 13, 0.56);
+  border: 1px solid rgba(243, 241, 235, 0.07);
+}
+
+.pw-telemetry-grid dt {
+  font-size: 0.68rem;
+  color: var(--lp-muted);
+  margin-bottom: 2px;
+}
+
+.pw-telemetry-grid dd {
+  margin: 0;
+  font-family: var(--lp-mono);
+  font-size: 0.72rem;
+  color: var(--lp-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Sliders */
+.pw-controls-list {
+  display: grid;
+  gap: 9px;
+}
+
+.pw-slider-field {
+  display: grid;
+  gap: 3px;
+}
+
+.pw-slider-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: #d6d3cb;
+}
+
+.pw-slider-head output {
+  font-family: var(--lp-mono);
+  font-size: 0.71rem;
+  color: var(--pw-clutch);
+}
+
+.pw-slider-field input[type="range"] {
+  width: 100%;
+  accent-color: var(--pw-clutch);
+  cursor: pointer;
+  margin: 0;
+}
+
+.lp-dock {
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+
+.lp-dock .lp-btn {
+  white-space: nowrap;
+  font-size: 0.77rem;
+  padding: 6px 11px;
+}
+
+@media (max-width: 860px) {
+  .lp-dock {
+    flex-wrap: wrap;
+    border-radius: 18px;
+    max-width: min(480px, calc(100vw - 24px));
+  }
+  .lp-dock .lp-divider {
+    display: none;
+  }
+  .lp-hint {
+    bottom: 108px;
+    max-width: calc(100vw - 24px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pw-drawer {
+    bottom: 112px;
+    left: 12px;
+    width: min(308px, calc(100vw - 24px));
+    max-height: calc(100vh - 184px);
+    padding: 12px 13px;
+  }
+  .pw-pip-card {
+    width: 176px;
+    top: 62px;
+    right: 12px;
+  }
+  .pw-status-pill {
+    max-width: 34vw;
+  }
+}
+
+@media (max-width: 560px) {
+  .pw-status-pill {
+    display: none;
+  }
+}
+
+body.pw-drawer-open .lp-hint {
+  opacity: 0;
+  pointer-events: none;
+}

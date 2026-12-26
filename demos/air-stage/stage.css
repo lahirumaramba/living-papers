@@ -1,0 +1,287 @@
+/* Warm Evening Studio & Backlit Lightbox Chrome */
+:root {
+  --as-bg: #161310;
+  --as-panel: rgba(24, 20, 17, 0.78);
+  --as-border: rgba(250, 245, 235, 0.14);
+  --as-honey: #f5bd6e;
+  --as-ok: #67cfa0;
+  --as-err: #eb7a6b;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--as-bg);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.as-hidden-media {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Accessible keyboard focus & natural press feedback (Modern Web Guidance) */
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--as-honey);
+  outline-offset: 3px;
+}
+
+:where(button) {
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(button) {
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      box-shadow 150ms ease,
+      scale 130ms ease-out;
+  }
+  button:active:not(:disabled) {
+    scale: 0.97;
+  }
+}
+
+.lp-pill,
+.lp-dock {
+  background: var(--as-panel);
+  border-color: var(--as-border);
+}
+
+.as-btn-camera {
+  background: rgba(245, 189, 110, 0.16);
+  border-color: rgba(245, 189, 110, 0.42);
+  color: #fde6c4;
+}
+
+.as-btn-camera:hover:not(:disabled) {
+  background: rgba(245, 189, 110, 0.25);
+}
+
+.as-btn-camera.is-live {
+  background: rgba(103, 207, 160, 0.16);
+  border-color: rgba(103, 207, 160, 0.46);
+  color: #d0f7e4;
+}
+
+.lp-hud-top {
+  flex-wrap: nowrap;
+}
+
+.as-top-left,
+.as-top-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.as-status-pill {
+  font-size: 0.78rem;
+  color: #e6dfd5;
+  gap: 8px;
+}
+
+.as-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9c9488;
+}
+
+.as-status-dot[data-state="streaming"] {
+  background: var(--as-ok);
+  box-shadow: 0 0 8px rgba(103, 207, 160, 0.6);
+}
+
+.as-status-dot[data-state="loading"],
+.as-status-dot[data-state="replay"] {
+  background: var(--as-honey);
+}
+
+.as-status-dot[data-state="denied"],
+.as-status-dot[data-state="error"] {
+  background: var(--as-err);
+}
+
+/* Multi-Scene Switcher (hidden until >1 scene tab is mounted) */
+.as-scene-switcher {
+  padding: 4px;
+  gap: 3px;
+}
+
+.as-scene-switcher:has(.as-scene-tab:only-child) {
+  display: none;
+}
+
+.as-scene-tab {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--lp-muted);
+  font-family: var(--lp-sans);
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 4px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.as-scene-tab.active {
+  background: rgba(245, 189, 110, 0.16);
+  border-color: rgba(245, 189, 110, 0.42);
+  color: var(--as-honey);
+}
+
+/* Quiet Mirror Glimpse (borderless clean rounded frame unless Inspect is active) */
+.as-pip-card {
+  position: fixed;
+  top: 64px;
+  right: 16px;
+  width: 168px;
+  border-radius: 14px;
+  background: var(--as-panel);
+  border: 1px solid var(--as-border);
+  backdrop-filter: blur(14px);
+  overflow: hidden;
+  z-index: 9;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
+  transition: width 180ms ease;
+}
+
+.as-pip-card.is-inspect {
+  width: 216px;
+}
+
+.as-pip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  border-bottom: 1px solid rgba(250, 245, 235, 0.08);
+  font-size: 0.7rem;
+  color: var(--lp-muted);
+}
+
+.as-pip-fps {
+  font-family: var(--lp-mono);
+  font-size: 0.68rem;
+  color: var(--as-honey);
+}
+
+.as-pip-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  background: #120f0d;
+}
+
+.as-inspect-pill {
+  position: fixed;
+  top: 64px;
+  left: 16px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--as-panel);
+  border: 1px solid var(--as-border);
+  backdrop-filter: blur(12px);
+  font-family: var(--lp-mono);
+  font-size: 0.71rem;
+  color: #dfd7cb;
+  pointer-events: none;
+  z-index: 9;
+}
+
+.as-inspect-tag {
+  color: var(--as-honey);
+  margin-right: 8px;
+}
+
+/* Friendly Photo Drop Veil */
+.as-drop-veil {
+  position: fixed;
+  inset: 16px;
+  border-radius: 22px;
+  border: 2px dashed rgba(245, 189, 110, 0.6);
+  background: rgba(20, 16, 13, 0.74);
+  backdrop-filter: blur(10px);
+  display: grid;
+  place-items: center;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.as-drop-card {
+  display: grid;
+  gap: 6px;
+  text-align: center;
+  padding: 22px 30px;
+  border-radius: 16px;
+  background: rgba(28, 23, 19, 0.92);
+  border: 1px solid rgba(245, 189, 110, 0.35);
+}
+
+.as-drop-card strong {
+  font-family: var(--lp-serif);
+  font-weight: 400;
+  font-size: 1.5rem;
+  color: #faf6ef;
+}
+
+.as-drop-card span {
+  font-size: 0.83rem;
+  color: #bfb7ab;
+}
+
+.lp-hint {
+  background: rgba(18, 15, 12, 0.62);
+  color: #c6beb2;
+}
+
+.lp-dock {
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+
+.lp-dock .lp-btn {
+  white-space: nowrap;
+  font-size: 0.78rem;
+  padding: 6px 12px;
+}
+
+@media (max-width: 760px) {
+  .lp-dock {
+    flex-wrap: wrap;
+    border-radius: 18px;
+    max-width: min(440px, calc(100vw - 24px));
+  }
+  .lp-dock .lp-divider {
+    display: none;
+  }
+  .lp-hint {
+    bottom: 108px;
+    max-width: calc(100vw - 24px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .as-pip-card {
+    width: 136px;
+    right: 12px;
+  }
+}
+
+@media (max-width: 560px) {
+  .as-status-pill,
+  .as-inspect-pill {
+    display: none;
+  }
+}
